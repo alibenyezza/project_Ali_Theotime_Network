@@ -41,16 +41,10 @@ most 125 kB/s), in Bytes/s in the validation, as in Project 1.
   simulator added.
 - The Java simulator multiplies errP by the packet size in *bytes*, so
   errP = 1e-4 gives a packet error rate of 1.25 %.
-- GBN is different: the Java GBN is faster than ours and resends far fewer
-  packets. At errP = 1e-4 (p = 1.25 %): GBN takes 78 281 ms in Java and
-  83 342 ms with our simulator (+6.5 %), while SR takes 82 785 ms in Java and
-  82 985 ms with ours (+0.2 %). So in the Java simulator GBN is even faster
-  than SR, which is what we found in Project 1. We looked at a Java trace
-  (`results/java_gbn_bug_trace.txt`, default Project 1 values): packet 429 is
-  corrupted, but packet 430 is accepted as the next packet in order. So we
-  think the Java GBN receiver sometimes accepts packets out of order, which a
-  GBN receiver should never do (Lecture 1, slide 25: the receiver discards
-  out-of-order frames).
+- Only GBN differs: the Java GBN resends fewer packets than a GBN should
+  (1.02 instead of 1.11 transmissions per packet at errP = 1e-4), so it looks
+  faster. This is why GBN looked better than SR in Project 1. With a correct
+  GBN and N = 8, GBN and SR are almost equal.
 
 ## Experiment A: burst length (`figA1`, `figA2`, `figA3`)
 
